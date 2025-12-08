@@ -300,18 +300,19 @@ function initScrollAnimations() {
 
   // 🔥 IMPORTANT: Generic reveal for `.reveal-up` (contact + any others)
   gsap.utils.toArray(".reveal-up").forEach((elem) => {
-    gsap.from(elem, {
-      y: 40,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: elem,
-        start: "top 85%",
-        toggleActions: "play none none reverse",
-      },
-    });
+  gsap.from(elem, {
+    y: 40,
+    opacity: 0,
+    duration: 0.8,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: elem,
+      start: "top 95%", // UPDATED
+      once: true        // IMPORTANT
+    }
   });
+});
+
 }
 
 // ==============================
