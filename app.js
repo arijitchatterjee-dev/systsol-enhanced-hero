@@ -76,6 +76,20 @@ function updateCurrentLocation() {
 window.addEventListener("hashchange", updateCurrentLocation);
 updateCurrentLocation();
 
+const logoTrack = document.querySelector(".logo-track");
+const logoToggle = document.querySelector(".marquee-toggle");
+const logoCopy = logoTrack.firstElementChild.cloneNode(true);
+logoCopy.setAttribute("aria-hidden", "true");
+logoCopy.inert = true;
+logoTrack.append(logoCopy);
+logoTrack.classList.add("is-scrolling");
+logoToggle.hidden = false;
+
+logoToggle.addEventListener("click", () => {
+  const isPaused = logoTrack.classList.toggle("is-paused");
+  logoToggle.textContent = isPaused ? "Resume logos" : "Pause logos";
+});
+
 const services = {
   web: {
     interest: "Web development",
