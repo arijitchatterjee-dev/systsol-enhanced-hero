@@ -1,6 +1,42 @@
 const menu = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#site-nav");
+const header = document.querySelector(".site-header");
 const mobile = window.matchMedia("(max-width: 760px)");
+
+let isFloating = false;
+
+function updateHeader() {
+  // Use separate thresholds so the bar doesn't flicker near the top.
+  const shouldFloat = window.scrollY > (isFloating ? 20 : 48);
+  if (shouldFloat !== isFloating) {
+    header.classList.toggle("is-floating", shouldFloat);
+    isFloating = shouldFloat;
+  }
+}
+
+window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("pageshow", updateHeader);
+updateHeader();
+
+// Touch browsers can defer :active while deciding whether a gesture is a scroll.
+let pressedControl;
+
+document.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "touch" || !event.isPrimary) return;
+
+  pressedControl = event.target.closest("button:not(:disabled), .button, .text-link, .site-nav a, .product-catalog summary, .hero-feature");
+  pressedControl?.classList.add("is-pressed");
+}, { passive: true });
+
+function releaseControl(event) {
+  if (event.pointerType !== "touch" || !event.isPrimary) return;
+
+  pressedControl?.classList.remove("is-pressed");
+  pressedControl = null;
+}
+
+document.addEventListener("pointerup", releaseControl, { passive: true });
+document.addEventListener("pointercancel", releaseControl, { passive: true });
 
 function closeMenu() {
   menu.setAttribute("aria-expanded", "false");
